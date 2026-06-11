@@ -5,7 +5,7 @@ fire_jobs.db
 __pycache__/
 *.pyc
 
-# PyInstaller build output
-build/
-dist/
+# PyInstaller build output (desktop app)
+/build/
+/dist/
 *.spec
