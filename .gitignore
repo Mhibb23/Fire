@@ -1,0 +1,11 @@
+# Local job data — keep your database out of version control
+fire_jobs.db
+
+# Python
+__pycache__/
+*.pyc
+
+# PyInstaller build output
+build/
+dist/
+*.spec
