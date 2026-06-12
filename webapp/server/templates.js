@@ -6,42 +6,12 @@ export const SYSTEM_CATEGORIES = ["M", "L1", "L2", "L3", "L4", "L5", "P1", "P2"]
 
 export const STAGES = [
   { key: "setup", label: "Setup" },
-  { key: "pre_install", label: "Pre-Install" },
-  { key: "installation", label: "Installation" },
   { key: "commissioning", label: "Commissioning" },
   { key: "soak_test", label: "Soak Test" },
   { key: "handover", label: "Handover" },
-  { key: "maintenance", label: "Maintenance" },
 ];
 
 export const CHECKLIST_TEMPLATES = {
-  pre_install: [
-    { ref: "34.1", text: "System specification issued to installer" },
-    { ref: "5", text: "Responsibilities for design, installation and commissioning clearly defined in writing" },
-    { ref: "14.1", text: "Purchaser / user informed of arrangements for summoning fire and rescue service" },
-    { ref: "13", text: "ARC provider confirmed (if required) and conformity to BS EN 50518 / BS 9518 confirmed" },
-    { ref: "32.1", text: "False alarm risk assessment completed for each major area" },
-    { ref: "Annex D", text: "Detector selection rationale documented per Annex D (Figure D.1 template)" },
-    { ref: "6", text: "Agreed variations from BS 5839-1:2025 documented" },
-    { ref: "25", text: "Cable specification confirmed (fire-resisting cable type)" },
-    { ref: "Annex E", text: "Standby battery capacity calculated per Annex E formula" },
-    { ref: "15.1.1", text: "Sound pressure level design checks completed (min 65 dB(A) general areas, 75 dB(A) at bedhead where sleeping)" },
-    { ref: "16.1", text: "Visual alarm device areas identified where ambient noise exceeds 90 dB(A)" },
-    { ref: "22.2.5", text: "Zone plan design confirmed" },
-  ],
-  installation: [
-    { ref: "19.5–19.10", text: "Manual call points installed" },
-    { ref: "21.2", text: "Point detectors installed" },
-    { ref: "21.4", text: "Beam detectors installed (if applicable)", na_ok: true },
-    { ref: "21.5", text: "Line heat detectors installed (if applicable)", na_ok: true },
-    { ref: "21.9", text: "Duct smoke detectors installed (if applicable)", na_ok: true },
-    { ref: "24.1", text: "Mains power supply installed" },
-    { ref: "35", text: "Cables installed — fire-resisting, no joints outside junction boxes, labelled \"FIRE ALARM\"" },
-    { ref: "35.3", text: "Cable support is non-combustible" },
-    { ref: "35.16", text: "Fire stopping made good where cables pass through walls/floors" },
-    { ref: "34.10", text: "All metallic parts separated from lightning protection system" },
-    { ref: "34.9", text: "Equipment requiring routine maintenance sited in accessible locations" },
-  ],
   commissioning: [
     { ref: "37.4", text: "All manual call points and detectors function correctly" },
     { ref: "37.4", text: "Every device produces correct zone indication (and correct addressable text if applicable) at all indicating equipment" },

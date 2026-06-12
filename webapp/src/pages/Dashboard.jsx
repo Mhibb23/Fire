@@ -58,7 +58,7 @@ export default function Dashboard() {
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
           <h1 className="text-xl font-bold text-slate-800">Projects</h1>
-          <p className="text-sm text-slate-500">{projects.length} project(s) — stage flow: Setup → Pre-Install → Installation → Commissioning → Soak Test → Handover → Maintenance</p>
+          <p className="text-sm text-slate-500">{projects.length} project(s) — stage flow: Setup → Commissioning → Soak Test → Handover</p>
         </div>
         <button className="btn" onClick={() => setShowNew(!showNew)}>{showNew ? "Close" : "＋ New project"}</button>
       </div>
@@ -82,8 +82,7 @@ export default function Dashboard() {
               <div className="flex items-center gap-2">
                 {p.system_category && <Badge tone="blue">Cat {p.system_category}</Badge>}
                 {p.soak_required && <Badge tone="amber">Soak test</Badge>}
-                {p.fa_alerts > 0 && <Badge tone="red">{p.fa_alerts} FA alert(s)</Badge>}
-                {p.handover_ready && p.status !== "maintenance" && <Badge tone="green">Handover ready</Badge>}
+                {p.handover_ready && p.status !== "handover" && <Badge tone="green">Handover ready</Badge>}
               </div>
             </div>
             <StagePipeline stages={meta.stages} index={p.stage_index} />

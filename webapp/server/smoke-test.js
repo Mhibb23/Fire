@@ -45,7 +45,7 @@ async function main() {
   check("rule 2: soak duration forced to ≥1 week", p.soak_duration_weeks >= 1);
 
   let { data: full } = await req("GET", `/api/projects/${p.id}`);
-  check("checklists seeded (4 stages)", full.collections.checklist_items.length === 12 + 11 + 22 + 10);
+  check("checklists seeded (2 stages)", full.collections.checklist_items.length === 22 + 10);
   check("12 document categories seeded", full.collections.documents.length === 12);
   check("spare MCP requirement = 6 for ≥12 MCPs (rule 10)", full.summary.spare_mcp_required === 6);
 

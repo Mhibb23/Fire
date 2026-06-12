@@ -4,7 +4,7 @@ import { useProject } from "./ProjectLayout.jsx";
 import { Section, Alert, ProgressBar, Rag, Badge } from "../components/ui.jsx";
 import { fmtDate } from "../api.js";
 
-const STAGE_ORDER = ["setup", "pre_install", "installation", "commissioning", "soak_test", "handover", "maintenance"];
+const STAGE_ORDER = ["setup", "commissioning", "soak_test", "handover"];
 
 export default function Overview() {
   const { project, summary, saveProject } = useProject();
@@ -30,12 +30,12 @@ export default function Overview() {
         right={
           <div className="flex gap-2">
             <button className="btn-2" onClick={back} disabled={project.status === "setup"}>← Previous stage</button>
-            <button className="btn" onClick={advance} disabled={project.status === "maintenance"}>Advance stage →</button>
+            <button className="btn" onClick={advance} disabled={project.status === "handover"}>Advance stage →</button>
           </div>
         }
         intro={`Current stage: ${project.status.replace("_", " ")} · Start ${fmtDate(project.start_date)} · Target handover ${fmtDate(project.target_handover_date)}${project.handover_date ? ` · Handed over ${fmtDate(project.handover_date)}` : ""}`}
       >
-        {project.status !== "maintenance" && (
+        {project.status !== "handover" && (
           g.ready
             ? <Alert tone="green">All mandatory handover requirements are met — the project can be marked as handed over.</Alert>
             : (
@@ -45,14 +45,11 @@ export default function Overview() {
               </Alert>
             )
         )}
-        {summary.false_alarms.alerts.map((a, i) => <Alert key={i} tone="amber">{a.text}</Alert>)}
       </Section>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Section title="Checklist progress">
           {[
-            ["Pre-installation (cl. 34.1 / 5)", summary.checklists.pre_install, "pre-install"],
-            ["Installation (cl. 34–36)", summary.checklists.installation, "installation"],
             ["Commissioning (cl. 37.4)", summary.checklists.commissioning, "commissioning"],
             ["User responsibilities (cl. 40 / Sec. 8)", summary.checklists.user_responsibilities, "user-responsibilities"],
           ].map(([label, p, path]) => (

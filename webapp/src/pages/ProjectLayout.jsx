@@ -4,13 +4,9 @@ import { api } from "../api.js";
 import { StagePipeline, Badge } from "../components/ui.jsx";
 import Overview from "./Overview.jsx";
 import Setup from "./Setup.jsx";
-import PreInstall from "./PreInstall.jsx";
-import Installation from "./Installation.jsx";
 import Commissioning from "./Commissioning.jsx";
 import HandoverDocs from "./HandoverDocs.jsx";
 import UserResponsibilities from "./UserResponsibilities.jsx";
-import Maintenance from "./Maintenance.jsx";
-import FalseAlarms from "./FalseAlarms.jsx";
 import Certificates from "./Certificates.jsx";
 
 const ProjectContext = createContext(null);
@@ -19,14 +15,10 @@ export const useProject = () => useContext(ProjectContext);
 const NAV = [
   { path: "overview", label: "Overview" },
   { path: "setup", label: "1 · Setup" },
-  { path: "pre-install", label: "2 · Pre-Installation" },
-  { path: "installation", label: "3 · Installation" },
-  { path: "commissioning", label: "4 · Commissioning" },
-  { path: "handover-docs", label: "5 · Handover Documents" },
-  { path: "user-responsibilities", label: "6 · User Responsibilities" },
-  { path: "maintenance", label: "7 · Maintenance" },
-  { path: "certificates", label: "8 · Certificates" },
-  { path: "false-alarms", label: "9 · False Alarm Tracker" },
+  { path: "commissioning", label: "2 · Commissioning" },
+  { path: "handover-docs", label: "3 · Handover Documents" },
+  { path: "user-responsibilities", label: "4 · User Responsibilities" },
+  { path: "certificates", label: "5 · Certificates" },
 ];
 
 export default function ProjectLayout() {
@@ -95,14 +87,10 @@ export default function ProjectLayout() {
           <Route index element={<Navigate to="overview" replace />} />
           <Route path="overview" element={<Overview />} />
           <Route path="setup" element={<Setup />} />
-          <Route path="pre-install" element={<PreInstall />} />
-          <Route path="installation" element={<Installation />} />
           <Route path="commissioning" element={<Commissioning />} />
           <Route path="handover-docs" element={<HandoverDocs />} />
           <Route path="user-responsibilities" element={<UserResponsibilities />} />
-          <Route path="maintenance" element={<Maintenance />} />
           <Route path="certificates" element={<Certificates />} />
-          <Route path="false-alarms" element={<FalseAlarms />} />
         </Routes>
       </main>
     </ProjectContext.Provider>
