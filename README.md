@@ -1,11 +1,12 @@
 # Pitts Wilson — Fire Alarm Project Manager
 
-This repository contains **two tools**:
+This repository contains **three tools**:
 
 | Tool | Where | What it is |
 |---|---|---|
 | **BS 5839-1:2025 web application** | [`webapp/`](webapp/) | Full project-lifecycle compliance tool — stage checklists with clause references, wiring/SPL/soak test records, the 12 handover documents with a blocking gate, Annex G certificate generator, false alarm rate tracker and maintenance schedule. **This is the more complete tool** — see [webapp/README.md](webapp/README.md). Run with `Start Fire PM Web.bat` (needs free Node.js). |
 | **Desktop programme** (below) | repo root | Lightweight single-window job tracker based on the internal job request form. Run with `Start Fire PM.bat` (needs free Python). |
+| **Spine — trip companion** | [`spine/`](spine/) | An unrelated offline-first progressive web app for personal trip planning — see [spine/README.md](spine/README.md). Not part of the fire alarm project management suite. |
 
 ---
 
